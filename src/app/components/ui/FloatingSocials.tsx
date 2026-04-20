@@ -20,8 +20,8 @@ export function FloatingSocials() {
                 className={`
                     relative z-[101]
                     py-8 px-3 flex flex-col items-center justify-center transition-all duration-500
-                    bg-gradient-to-br from-[#00f0ff] to-[#0055ff] shadow-[0_0_20px_rgba(0,240,255,0.4)]
-                    text-[#030617] rounded-l-2xl border border-white/20 border-r-0
+                    bg-gradient-to-br from-[#FF1A24] to-[#0066FF]
+                    text-white rounded-l-2xl shadow-xl border border-white/20 border-r-0
                     hover:pl-6 active:scale-95
                 `}
             >
@@ -46,7 +46,7 @@ export function FloatingSocials() {
                         animate={{ x: 0, opacity: 1 }}
                         exit={{ x: 20, opacity: 0 }}
                         transition={{ type: "spring", damping: 25, stiffness: 200 }}
-                        className="bg-[#050505]/90 backdrop-blur-3xl p-2 rounded-l-2xl shadow-[-15px_0_40px_-5px_rgba(0,240,255,0.15)] border border-r-0 border-[#00f0ff]/20 flex flex-col gap-2 z-[99]"
+                        className="bg-white/95 backdrop-blur-xl p-2 rounded-l-2xl shadow-[-15px_0_40px_-10px_rgba(0,0,0,0.3)] border border-r-0 border-slate-200 flex flex-col gap-2 z-[99]"
                     >
                         {socials.map((item, i) => (
                             <motion.a 
@@ -57,8 +57,8 @@ export function FloatingSocials() {
                                 initial={{ scale: 0, x: 10 }}
                                 animate={{ scale: 1, x: 0 }}
                                 transition={{ delay: i * 0.05, type: "spring" }}
-                                whileHover={{ scale: 1.1, x: -5, backgroundColor: '#00f0ff', color: '#030617', boxShadow: '0 0 15px rgba(0,240,255,0.4)' }}
-                                className="w-11 h-11 flex items-center justify-center rounded-xl bg-white/5 text-slate-300 transition-all border border-white/5 shadow-sm hover:border-[#00f0ff]/50"
+                                whileHover={{ scale: 1.1, x: -5, backgroundColor: '#0066FF', color: '#fff' }}
+                                className="w-11 h-11 flex items-center justify-center rounded-xl bg-slate-50 text-slate-600 transition-all border border-slate-100 shadow-sm"
                                 title={item.label}
                             >
                                 {item.icon}

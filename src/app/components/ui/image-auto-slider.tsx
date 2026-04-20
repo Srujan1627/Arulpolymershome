@@ -79,7 +79,7 @@ export const ImageAutoSlider = ({ items: customItems, images: customImages, dura
               {duplicatedItems.map((item, index) => (
                 <div
                   key={index}
-                  className="image-item-v2 group flex-shrink-0 w-64 h-[400px] md:w-80 md:h-[500px] rounded-[2.5rem] overflow-hidden shadow-2xl border border-white/5 relative"
+                  className="image-item-v2 group flex-shrink-0 w-64 h-[400px] md:w-80 md:h-[500px] rounded-[5px] overflow-hidden shadow-xl border border-[#00B4D8]/20 relative"
                 >
                   <ImageWithFallback
                     src={item.src}
@@ -87,9 +87,9 @@ export const ImageAutoSlider = ({ items: customItems, images: customImages, dura
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                   {(item.title || item.desc) && (
-                    <div className="absolute inset-x-0 bottom-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
+                    <div className="absolute inset-x-0 bottom-0 p-8 bg-[#0A192F]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                       {item.title && <div className="text-white font-bt-headline text-2xl uppercase tracking-tighter mb-1">{item.title}</div>}
-                      {item.desc && <div className="text-white/60 font-mont-regular text-[10px] uppercase tracking-widest">{item.desc}</div>}
+                      {item.desc && <div className="text-[#00B4D8] font-mont-regular text-[10px] uppercase tracking-widest">{item.desc}</div>}
                     </div>
                   )}
                 </div>

@@ -55,17 +55,61 @@ export function Home() {
   };
 
   return (
-    <div className="bg-[#000000] text-slate-300 min-h-screen pt-14 md:pt-[72px] pb-24 font-bt-regular overflow-x-hidden selection:bg-[#00f0ff]/30 selection:text-white">
+    <div className="bg-white text-slate-800 min-h-screen pt-14 md:pt-[72px] pb-24 font-bt-regular overflow-x-hidden">
       
       {/* Hero Video Section */}
       <HeroVideo />
 
-      {/* Engineering Excellence Section */}
-      <section className="relative overflow-hidden pt-32 pb-24 bg-[#0a0a0a]">
+      {/* Hero Section Replaces Video for this Theme */}
+      <section className="relative overflow-hidden pt-32 pb-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 text-center">
+            <motion.div 
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="inline-flex items-center gap-3 px-6 py-2 rounded-[5px] bg-[#E0F7FA] border border-[#00B4D8] text-[#00B4D8] text-[10px] font-bt-bold uppercase tracking-[0.4em] mb-10 shadow-sm"
+            >
+                Industrial Excellence Since 1978
+            </motion.div>
+            <motion.h1 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-4xl md:text-7xl font-bt-headline text-[#0A192F] uppercase tracking-tighter leading-tight mb-8"
+            >
+                Precision Engineered <br /> <span className="text-[#00B4D8]">Polymer Solutions</span>
+            </motion.h1>
+            <motion.p 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.3 }}
+                className="text-lg md:text-2xl text-slate-500 font-mont-regular leading-relaxed max-w-4xl mx-auto mb-12"
+            >
+                India's foremost specialist in corrosion protection, material handling, and industrial rubber components for global infrastructure.
+            </motion.p>
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
+                className="flex justify-center"
+            >
+                <button
+                    onClick={() => {
+                      const footer = document.getElementById('footer');
+                      footer?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="px-12 py-5 bg-[#00B4D8] text-[#0A192F] font-bt-bold uppercase tracking-[0.3em] rounded-[5px] shadow-xl hover:bg-[#0A192F] hover:text-white transition-all active:scale-95"
+                >
+                    Explore Solutions
+                </button>
+            </motion.div>
+        </div>
+      </section>
+
+      {/* Engineering Excellence Stats Bar */}
+      <section className="relative overflow-hidden py-20 bg-white">
         {/* Abstract background mesh */}
-        <div className="absolute inset-0 opacity-20">
-            <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_20%_30%,rgba(0,240,255,0.15)_0,transparent_50%)]" />
-            <div className="absolute bottom-0 right-0 w-full h-full bg-[radial-gradient(circle_at_80%_70%,rgba(176,38,255,0.15)_0,transparent_50%)]" />
+        <div className="absolute inset-0 opacity-30">
+            <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_20%_30%,rgba(255,255,255,0.6)_0,transparent_50%)]" />
+            <div className="absolute bottom-0 right-0 w-full h-full bg-[radial-gradient(circle_at_80%_70%,rgba(255,255,255,0.6)_0,transparent_50%)]" />
         </div>
 
         <motion.div 
@@ -73,80 +117,45 @@ export function Home() {
             variants={containerVariants}
             className="max-w-7xl mx-auto px-4 text-center relative z-10"
         >
-            <motion.h2 variants={itemVariants} className="text-3xl md:text-5xl font-bt-headline text-white mb-6 tracking-tighter leading-tight">
+            <motion.h2 variants={itemVariants} className="text-3xl md:text-5xl font-bt-headline text-[#37474F] mb-10 tracking-tighter leading-tight uppercase">
                 Engineering Excellence in Rubber <br /> & Polymer Solutions
             </motion.h2>
-            <motion.p variants={itemVariants} className="text-white/80 text-lg md:text-2xl max-w-4xl mx-auto mb-16 font-mont-regular leading-relaxed">
+            <motion.p variants={itemVariants} className="text-[#78909C] text-lg md:text-xl max-w-4xl mx-auto mb-20 font-mont-regular leading-relaxed uppercase tracking-widest">
                 Industry-leading innovation in corrosion protection, material handling, and industrial rubber components.
             </motion.p>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16 max-w-7xl mx-auto">
-                {[
-                    { 
-                        label: "Global Presence", 
-                        icon: "https://cdn.lordicon.com/rpviwvwn.json",
-                        colors: "primary:#00f0ff,secondary:#ffffff",
-                        accent: "bg-[#00f0ff]/10 border border-[#00f0ff]/30" 
-                    },
-                    { 
-                        label: "Certified Quality", 
-                        icon: "https://cdn.lordicon.com/wjdlpfml.json", 
-                        colors: "primary:#b026ff,secondary:#ffffff",
-                        accent: "bg-[#b026ff]/10 border border-[#b026ff]/30" 
-                    },
-                    { 
-                        label: "Advanced R&D", 
-                        icon: "https://cdn.lordicon.com/wjyqkiew.json", 
-                        colors: "primary:#00f0ff,secondary:#b026ff",
-                        accent: "bg-[#00f0ff]/10 border border-[#b026ff]/30" 
-                    }
-                ].map((card, i) => (
-                    <motion.div 
-                        key={i}
-                        variants={itemVariants}
-                        whileHover={{ y: -5, scale: 1.02, boxShadow: "0 0 30px rgba(0,240,255,0.15)" }}
-                        className="bg-[#111] rounded-3xl p-6 flex flex-row items-center gap-6 shadow-2xl shadow-black/30 group cursor-pointer border border-white/5 transition-all"
-                    >
-                        <div className={`w-20 h-20 rounded-2xl ${card.accent} flex items-center justify-center shrink-0 shadow-[inset_0_0_20px_rgba(255,255,255,0.05)]`}>
-                            {/* @ts-ignore */}
-                            <lord-icon
-                                src={card.icon}
-                                trigger="loop-on-hover"
-                                delay="500"
-                                stroke="light"
-                                colors={card.colors}
-                                style={{ width: "80px", height: "80px" }}
-                            />
-                        </div>
-                        <div className="text-left font-bt-bold text-white group-hover:text-[#00f0ff] transition-colors text-lg md:text-xl uppercase tracking-tighter leading-tight drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]">
-                            {card.label}
-                        </div>
-                    </motion.div>
-                ))}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                <div className="bg-white p-12 border border-[#00B4D8]/20 rounded-[5px] text-center shadow-sm">
+                    <div className="text-6xl font-bt-bold text-[#00B4D8] mb-2"><CountUp end={45} duration={2} />+</div>
+                    <div className="text-[#0A192F] text-[10px] uppercase tracking-[0.4em] font-bt-bold">Years Experience</div>
+                </div>
+                <div className="bg-white p-12 border border-[#00B4D8]/20 rounded-[5px] text-center shadow-sm">
+                    <div className="text-6xl font-bt-bold text-[#00B4D8] mb-2"><CountUp end={500} duration={2} />+</div>
+                    <div className="text-[#0A192F] text-[10px] uppercase tracking-[0.4em] font-bt-bold">Global Clients</div>
+                </div>
+                <div className="bg-white p-12 border border-[#00B4D8]/20 rounded-[5px] text-center shadow-sm">
+                    <div className="text-6xl font-bt-bold text-[#00B4D8] mb-2">100%</div>
+                    <div className="text-[#0A192F] text-[10px] uppercase tracking-[0.4em] font-bt-bold">Quality Assured</div>
+                </div>
             </div>
 
             {/* Explore Solutions button removed as requested */}
         </motion.div>
       </section>
 
+      <div className="h-px w-full bg-[#00B4D8]/20" />
+
       {/* Industries We Serve Section */}
-      <section className="py-24 bg-[#000000] relative overflow-hidden">
+      <section className="py-20 bg-[#E0F7FA] relative overflow-hidden selection:bg-[#00B4D8] selection:text-[#0A192F]">
         {/* Dotted Mesh Overlay */}
         <div 
             className="absolute inset-0 opacity-20 pointer-events-none" 
             style={{ 
-                backgroundImage: 'radial-gradient(circle at 1.5px 1.5px, rgba(0, 240, 255, 0.2) 1px, transparent 0)', 
+                backgroundImage: 'radial-gradient(circle at 1.5px 1.5px, #ffffff 1px, transparent 0)', 
                 backgroundSize: '24px 24px' 
             }} 
         />
         
-        {/* Dark gradient overlay for the focus effect */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#b026ff]/5 via-transparent to-[#00f0ff]/5" />
-        
-        {/* Decorative Glowing Orbs */}
-        <div className="absolute top-0 right-0 w-[40%] h-[40%] bg-[#b026ff]/10 rounded-full blur-[120px]" />
-        <div className="absolute bottom-0 left-0 w-[40%] h-[40%] bg-[#00f0ff]/10 rounded-full blur-[120px]" />
-
         <motion.div 
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -159,9 +168,9 @@ export function Home() {
                       initial={{ opacity: 0, scale: 0.8 }}
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={{ once: true }}
-                      className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#b026ff]/10 border border-[#b026ff]/30 text-[#b026ff] text-[10px] font-bt-bold uppercase tracking-[0.4em] mb-12 shadow-[0_0_15px_rgba(176,38,255,0.3)] backdrop-blur-md"
+                      className="inline-flex items-center gap-3 px-6 py-2 rounded-[6px] bg-[#E8F5F7] border border-[#C8E6EA] text-[#0A4A52] text-[10px] font-bt-bold uppercase tracking-[0.4em] mb-12 shadow-sm"
                   >
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#00f0ff] shadow-[0_0_5px_#00f0ff]" />
+                      <div className="w-1.5 h-1.5 rounded-full bg-[#0E7A8A]" />
                       Global Industries We Transform
                   </motion.div>
                   <motion.h2 
@@ -169,18 +178,18 @@ export function Home() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 1, ease: "easeOut" }}
-                    className="text-4xl md:text-7xl font-bt-headline uppercase tracking-tighter text-white mb-8 leading-[1.1] drop-shadow-lg"
+                    className="text-4xl md:text-7xl font-bt-headline uppercase tracking-tighter text-[#0A192F] mb-8 leading-[1.1]"
                   >
-                    Global Industries <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f0ff] to-[#b026ff]">We Transform</span>
+                    Global Industries <br /> <span className="text-[#00B4D8]">We Transform</span>
                   </motion.h2>
                   <motion.p 
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.5 }}
-                    className="text-lg md:text-xl text-white/60 font-mont-regular leading-relaxed max-w-2xl text-center"
+                    className="text-lg md:text-xl text-[#0A192F]/60 font-mont-regular leading-relaxed max-w-2xl text-center uppercase tracking-widest"
                   >
-                    A cohesive force of dedicated professionals, skilled and unified in driving industrial excellence across the globe.
+                    Dedicated professionals driving industrial excellence across the globe with precision rubber components.
                   </motion.p>
                 </div>
             </div>
@@ -194,76 +203,64 @@ export function Home() {
         </motion.div>
       </section>
 
+      <div className="h-px w-full bg-[#C8E6EA]" />
+
       {/* About Us Section */}
-      <section ref={aboutRef} className="pt-12 pb-24 bg-[#0a0a0a] relative overflow-hidden">
+      <section ref={aboutRef} className="pt-32 pb-32 bg-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4">
             <motion.div 
                 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
                 className="mb-16"
             >
-                <div className="flex items-center gap-4 mb-4">
-                    <div className="h-0.5 w-12 bg-[#00f0ff] shadow-[0_0_10px_#00f0ff]" />
-                    <span className="text-[#00f0ff] font-bt-bold text-xs uppercase tracking-[0.4em] drop-shadow-[0_0_8px_rgba(0,240,255,0.4)]">Legacy of Excellence</span>
+                <div className="flex flex-col md:flex-row items-baseline gap-6 mb-16">
+                    <h3 className="text-[#0A192F] text-6xl md:text-9xl font-bt-headline uppercase tracking-tighter leading-none m-0">About <span className="text-[#00B4D8]">Us</span></h3>
+                    <div className="h-px flex-grow bg-[#00B4D8]/20" />
+                    <span className="text-[#00B4D8] font-bt-bold text-xs uppercase tracking-[0.4em] shrink-0">Legacy Since 1978</span>
                 </div>
-                <h3 className="text-white text-5xl md:text-7xl font-bt-headline uppercase tracking-tighter">About Us</h3>
             </motion.div>
 
             <div className="flex flex-col lg:flex-row gap-16 items-start">
                 <div className="lg:w-[55%] space-y-12">
                     <motion.div 
                         initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
-                        className="relative pl-8 border-l-2 border-[#00f0ff]/30 shadow-[-5px_0_15px_-5px_rgba(0,240,255,0.2)]"
+                        className="relative pl-8 border-l border-[#00B4D8]/30"
                     >
-                        <div className="absolute -left-[7px] top-0 w-3 h-3 rounded-full bg-[#00f0ff] shadow-[0_0_10px_#00f0ff]" />
-                        <h4 className="text-[#00f0ff] font-bt-bold text-lg uppercase mb-3 opacity-90 drop-shadow-sm">1978 — Inception</h4>
-                        <p className="text-xl md:text-2xl font-mont-regular text-slate-300 leading-relaxed italic">
-                            Founded in the year 1978, <span className="text-[#b026ff] drop-shadow-[0_0_8px_rgba(176,38,255,0.5)] font-bt-bold not-italic">Arul Polymers</span> has been one of the earliest Companies in India to understand that Corrosion and Abrasion caused damages.
+                        <div className="absolute -left-[3px] top-0 w-[6px] h-[6px] bg-[#00B4D8]" />
+                        <h4 className="text-[#00B4D8] font-bt-bold text-lg uppercase mb-4 tracking-widest opacity-80">1978 — Inception</h4>
+                        <p className="text-xl md:text-2xl font-mont-regular text-slate-500 leading-relaxed">
+                            Founded in the year 1978, <span className="text-[#0A192F] font-bt-bold">Arul Polymers</span> has been one of the earliest Companies in India to understand that Corrosion and Abrasion caused damages.
                         </p>
                     </motion.div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <MovingBorderButton
-                            borderRadius="1.5rem"
-                            as="div"
-                            containerClassName="h-full w-full !h-auto"
-                            className="bg-[#050505]/80 backdrop-blur-md p-8 rounded-[1.5rem] border border-white/5 relative group/glow overflow-hidden transition-all duration-500 !flex !flex-col !items-start !justify-start !text-white"
-                            borderClassName="bg-[radial-gradient(#00f0ff_40%,transparent_60%)]"
-                        >
-                            <div className="absolute inset-0 bg-gradient-to-br from-[#00f0ff]/10 to-transparent opacity-0 group-hover/glow:opacity-100 transition-opacity duration-500" />
-                            <h4 className="text-[#00f0ff] font-bt-bold text-sm uppercase mb-4 tracking-widest relative z-10 drop-shadow-sm">Evolution</h4>
-                            <p className="text-slate-400 font-mont-regular text-base leading-relaxed relative z-10 text-left">
-                                Since then, <span className="font-bold text-slate-200">Arul Polymers</span> has gone on to become India’s foremost Rubber Lining Companies.
+                        <div className="bg-[#E0F7FA] p-10 rounded-[5px] border border-[#00B4D8]/30 relative group overflow-hidden transition-all duration-500">
+                            <h4 className="text-[#0A192F] font-bt-bold text-sm uppercase mb-4 tracking-widest">Evolution</h4>
+                            <p className="text-slate-500 font-mont-regular text-base leading-relaxed">
+                                Since then, <span className="font-bold text-[#0A192F]">Arul Polymers</span> has gone on to become India’s foremost Rubber Lining Companies.
                             </p>
-                        </MovingBorderButton>
+                        </div>
 
-                        <MovingBorderButton
-                            borderRadius="1.5rem"
-                            as="div"
-                            containerClassName="h-full w-full !h-auto"
-                            className="bg-[#050505]/80 backdrop-blur-md p-8 rounded-[1.5rem] border border-white/5 relative group/glow overflow-hidden transition-all duration-500 !flex !flex-col !items-start !justify-start !text-white"
-                            borderClassName="bg-[radial-gradient(#b026ff_40%,transparent_60%)]"
-                        >
-                            <div className="absolute inset-0 bg-gradient-to-br from-[#b026ff]/10 to-transparent opacity-0 group-hover/glow:opacity-100 transition-opacity duration-500" />
-                            <h4 className="text-[#b026ff] font-bt-bold text-sm uppercase mb-4 tracking-widest relative z-10 drop-shadow-sm">1998 — Expansion</h4>
-                            <p className="text-slate-400 font-mont-regular text-base leading-relaxed relative z-10 text-left">
-                                <span className="font-bold text-slate-200">Arul Polymers</span> founded in the year of 1998 to support compounding & calendering operations.
+                        <div className="bg-[#E0F7FA] p-10 rounded-[5px] border border-[#00B4D8]/30 relative group overflow-hidden transition-all duration-500">
+                            <h4 className="text-[#0A192F] font-bt-bold text-sm uppercase mb-4 tracking-widest">1998 — Expansion</h4>
+                            <p className="text-slate-500 font-mont-regular text-base leading-relaxed">
+                                <span className="font-bold text-[#0A192F]">Arul Polymers</span> founded in the year of 1998 to support compounding & calendering operations.
                             </p>
-                        </MovingBorderButton>
+                        </div>
                     </div>
 
                     <motion.div 
                         initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                         className="space-y-6"
                     >
-                        <p className="text-lg md:text-xl font-mont-regular text-slate-300 leading-relaxed max-w-2xl">
-                            Now <span className="text-[#b026ff] drop-shadow-[0_0_8px_rgba(176,38,255,0.4)] font-bt-bold text-white">Arul Polymers</span> specializes in Molded Rubber components for Automotive, Aerospace & Defence, Mining, Potable Water, Agriculture & Industrial sectors.
+                        <p className="text-lg md:text-xl font-mont-regular text-slate-500 leading-relaxed max-w-2xl">
+                            Now <span className="text-[#00B4D8] font-bt-bold">Arul Polymers</span> specializes in Molded Rubber components for Automotive, Aerospace & Defence, Mining, Potable Water, Agriculture & Industrial sectors.
                         </p>
                         
                         <div className="flex flex-wrap items-center gap-6 pt-4">
-                            <div className="px-6 py-4 bg-[#111] shadow-[0_0_20px_rgba(0,240,255,0.1)] rounded-2xl border border-white/5 flex items-center gap-4">
-                                <ShieldCheck className="text-[#00f0ff] w-6 h-6" />
-                                <span className="font-bt-bold text-white text-xs md:text-sm uppercase tracking-widest">
+                            <div className="px-8 py-5 bg-[#E0F7FA] rounded-[5px] border border-[#00B4D8]/30 flex items-center gap-4 transition-all hover:bg-white">
+                                <ShieldCheck className="text-[#00B4D8] w-6 h-6" />
+                                <span className="font-bt-bold text-[#0A192F] text-xs md:text-sm uppercase tracking-widest">
                                     IATF 16949 & ISO 9001:2015 CERTIFIED
                                 </span>
                             </div>
@@ -277,21 +274,21 @@ export function Home() {
 
                 <motion.div 
                     style={{ y: aboutImageY }}
-                    className="lg:w-[45%] relative"
+                    className="lg:w-[45%] relative mt-20 lg:mt-0"
                 >
-                    <div className="relative z-10 rounded-[3rem] overflow-hidden shadow-[0_0_50px_rgba(0,240,255,0.15)] border border-[#00f0ff]/20">
-                        <ImageWithFallback src="/images/TCP78.jpg" alt="Arul Polymers Manufacturing Facility" className="w-full h-[550px] object-cover mix-blend-screen opacity-80" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent" />
+                    <div className="relative z-10 rounded-[48px] overflow-hidden shadow-2xl border-4 border-[#E8F5F7]">
+                        <ImageWithFallback src="/images/TCP78.jpg" alt="Arul Polymers Manufacturing Facility" className="w-full h-[650px] object-contain bg-white p-12" />
+                        <div className="absolute inset-0 bg-[#0A4A52]/5" />
                     </div>
-                    {/* Floating Badge */}
-                    <div className="absolute -bottom-6 -left-6 z-20 bg-[#0A0A0A]/90 backdrop-blur-xl p-8 rounded-[2rem] shadow-[0_0_30px_rgba(176,38,255,0.2)] border border-[#b026ff]/30 max-w-[200px]">
-                        <div className="text-4xl font-bt-bold text-[#b026ff] drop-shadow-[0_0_10px_rgba(176,38,255,0.5)]">
+                    {/* Pinterest-y Overlapping Badge */}
+                    <div className="absolute -bottom-6 -left-6 z-20 bg-[#0A192F] p-10 rounded-[5px] shadow-2xl border border-white/10 max-w-[200px] text-white">
+                        <div className="text-6xl font-bt-bold text-[#00B4D8] leading-none mb-2">
                             <CountUp end={45} duration={1.5} enableScrollSpy scrollSpyOnce />+
                         </div>
-                        <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-300 mt-1 leading-tight">Years of Industrial Presence</div>
+                        <div className="text-[12px] font-bt-bold uppercase tracking-[0.2em] text-[#E0F7FA] leading-tight">Years Industrial Presence</div>
                     </div>
-                  {/* Background acccents */}
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-to-tr from-[#00f0ff]/10 via-transparent to-[#b026ff]/10 rounded-full blur-3xl -z-10" />
+                    {/* Decorative element */}
+                    <div className="absolute -bottom-8 -left-8 w-48 h-48 bg-[#E8F5F7] rounded-full -z-10" />
                 </motion.div>
             </div>
         </div>
@@ -299,56 +296,84 @@ export function Home() {
 
 
 
-      {/* Final CTA Section - Bespoke Midnight Aurora Aesthetic */}
-      <section 
-        className="pt-32 pb-32 relative overflow-hidden border-t border-white/5"
-        style={{
-          background: 'radial-gradient(at 0% 0%, #050505 0, transparent 50%), radial-gradient(at 50% 0%, #0f172a 0, transparent 50%), radial-gradient(at 100% 0%, #050505 0, transparent 50%), #000000'
-        }}
-      >
-        {/* Dynamic Aurora Accents */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#00f0ff]/10 blur-[150px] rounded-full" />
-          <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-[#b026ff]/10 blur-[150px] rounded-full" />
-          
-          {/* Subtle Grain/Texture Overlay */}
-          <div className="absolute inset-0 opacity-[0.02] pointer-events-none" 
-               style={{ backgroundImage: 'url("https://www.transparenttextures.com/patterns/carbon-fibre.png")' }} />
-        </div>
+      <div className="h-px w-full bg-[#00B4D8]/20" />
+
+      {/* Final CTA Section - CTA Band Rule */}
+      <section className="py-32 relative overflow-hidden bg-white mt-12">
+        {/* Subtle Architecture Grid */}
+        <div 
+          className="absolute inset-0 opacity-[0.03] pointer-events-none" 
+          style={{ 
+            backgroundImage: `linear-gradient(#0066FF 1px, transparent 1px), linear-gradient(90deg, #0066FF 1px, transparent 1px)`,
+            backgroundSize: '40px 40px' 
+          }} 
+        />
         
-        <div className="max-w-5xl mx-auto px-4 text-center relative z-10">
+        <div className="max-w-6xl mx-auto px-4 text-center relative z-10">
+            <motion.div
+                initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="inline-block px-6 py-2 rounded-[5px] bg-[#E0F7FA] border border-[#00B4D8]/30 text-[#00B4D8] text-[10px] font-bt-bold uppercase tracking-[0.5em] mb-12 shadow-sm"
+            >
+                Start Your Partnership
+            </motion.div>
+
             <motion.h2 
                 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="text-4xl md:text-7xl font-bt-headline text-white mb-10 tracking-tighter leading-none uppercase"
+                className="text-4xl md:text-7xl font-bt-headline text-[#0A192F] mb-8 tracking-tighter leading-none uppercase"
             >
-                Innovating Connections, <br /> Building <span className="text-white/60">Excellence</span>
+                Innovating Connections, <br /> Building <span className="text-[#00B4D8]">Excellence</span>
             </motion.h2>
+
+            <div className="w-20 h-1 bg-[#00B4D8] mx-auto mb-12 rounded-full" />
+
             <motion.p 
                 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
-                className="text-white/80 text-lg md:text-2xl font-mont-regular mb-0 max-w-3xl mx-auto leading-relaxed"
+                className="text-slate-500 font-mont-regular mb-16 max-w-2xl mx-auto leading-relaxed text-sm md:text-base uppercase tracking-widest opacity-80"
             >
-                Unlock peak efficiency and performance with our precision-engineered solutions.
+                Unlock peak efficiency and performance with our <br className="hidden md:block" /> precision-engineered polymer solutions.
             </motion.p>
+            
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.4 }}
+                className="flex justify-center"
+            >
+                <Link 
+                    to="/connect"
+                    className="group relative px-16 py-6 bg-[#00B4D8] text-[#0A192F] font-bt-bold uppercase tracking-[0.4em] text-xs rounded-[5px] shadow-[0_20px_40px_-15px_rgba(0,180,216,0.3)] hover:bg-[#0A192F] hover:text-white transition-all duration-500 active:scale-95 flex items-center gap-4 overflow-hidden"
+                >
+                    <span>Partner with Us</span>
+                    <div className="w-1 h-1 bg-[#0A192F] group-hover:bg-white rounded-full transition-colors" />
+                </Link>
+            </motion.div>
         </div>
       </section>
 
       {/* CSR Initiatives Section */}
-      <section id="csr" className="py-24 bg-[#0a0a0a] overflow-hidden">
+      <section id="csr" className="py-20 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4">
-            <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
-                <div className="max-w-2xl">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00f0ff]/10 border border-[#00f0ff]/30 text-[#00f0ff] text-[10px] font-bt-bold uppercase tracking-[0.2em] mb-6 shadow-[0_0_15px_rgba(0,240,255,0.2)]">
-                        Community First
-                    </div>
-                    <h2 className="text-4xl md:text-6xl font-bt-headline text-white uppercase tracking-tighter leading-none mb-6">
-                        CSR <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f0ff] to-[#b026ff] drop-shadow-[0_0_10px_rgba(176,38,255,0.3)]">Initiatives</span>
+            <div className="flex flex-col md:flex-row items-center justify-between mb-20 gap-12 text-[#0A192F]">
+                <div className="max-w-xl text-center md:text-left">
+                    <span className="inline-block px-6 py-2 rounded-[5px] bg-[#0A192F] text-[#00B4D8] text-[10px] font-bt-bold uppercase tracking-[0.4em] mb-8">
+                        Social Responsibility
+                    </span>
+                    <h2 className="text-5xl md:text-8xl font-bt-headline uppercase tracking-tighter leading-none mb-10">
+                        CSR <span className="text-[#00B4D8]">Initiatives</span>
                     </h2>
-                    <p className="text-lg text-slate-400 font-mont-regular leading-relaxed">
-                        Supporting local education, healthcare, and sustainable environmental practices. We believe in growth that includes our community.
+                    <p className="text-xl text-slate-500 font-mont-regular leading-relaxed uppercase tracking-widest leading-loose">
+                        Supporting local education, healthcare, and sustainable environmental practices.
                     </p>
+                </div>
+                <div className="hidden md:block w-px h-64 bg-[#00B4D8]/20" />
+                <div className="flex flex-col gap-4 max-w-xs">
+                    <div className="text-slate-400 font-bt-bold text-xs uppercase tracking-widest">Featured Initiative</div>
+                    <div className="text-[#0A192F] text-3xl font-bt-headline uppercase tracking-tighter">Empowering Local Education</div>
                 </div>
             </div>
 

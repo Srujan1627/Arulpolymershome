@@ -12,12 +12,12 @@ export function Facilities() {
     };
 
     return (
-        <div className="bg-[#030617] text-slate-300 min-h-screen pt-32 pb-24 font-bt-regular overflow-x-hidden">
+        <div className="bg-white text-slate-900 min-h-screen pt-32 pb-24 font-bt-regular overflow-x-hidden">
             <div className="max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-8">
                 
                 {/* Header Section */}
                 <motion.div {...fadeIn} className="max-w-4xl mx-auto text-center mb-32">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-[#8B5CF6] text-[10px] font-bt-bold uppercase tracking-[0.2em] mb-8 shadow-2xl backdrop-blur-md">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100/80 border border-blue-100 text-[#0066FF] text-[10px] font-bt-bold uppercase tracking-[0.2em] mb-8 shadow-xl">
                         <Factory className="w-3 h-3" /> Technical Infrastructure
                     </div>
                     <motion.h1 
@@ -25,16 +25,16 @@ export function Facilities() {
                         whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 1, ease: "easeOut" }}
-                        className="text-4xl md:text-7xl font-bt-headline mb-8 leading-[1] tracking-tighter uppercase bg-gradient-to-r from-[#10B981] via-[#F97316] to-[#8B5CF6] bg-clip-text text-transparent px-2 py-2 inline-block"
+                        className="text-4xl md:text-6xl font-bt-headline mb-8 leading-[1.1] tracking-tight uppercase bg-gradient-to-r from-[#FF1A24] to-[#0066FF] bg-clip-text text-transparent px-2 py-2 inline-block"
                     >
-                        Precision In <br />Every Process
+                        Precision In Every Process
                     </motion.h1>
-                    <div className="flex flex-wrap items-center justify-center gap-6 mb-12 uppercase tracking-[0.3em] text-[10px] font-bt-bold text-slate-500">
-                        <span className="flex items-center gap-2 px-4 py-2 bg-white/5 rounded-full border border-white/5"><CheckCircle2 className="w-3 h-3 text-[#10B981]" /> 600+ Professionals</span>
-                        <span className="flex items-center gap-2 px-4 py-2 bg-white/5 rounded-full border border-white/5"><CheckCircle2 className="w-3 h-3 text-[#F97316]" /> Established 1978</span>
-                        <span className="flex items-center gap-2 px-4 py-2 bg-white/5 rounded-full border border-white/5"><CheckCircle2 className="w-3 h-3 text-[#8B5CF6]" /> IATF 16949 Certified</span>
+                    <div className="flex flex-wrap items-center justify-center gap-6 mb-8 uppercase tracking-widest text-[10px] font-bt-bold text-slate-400">
+                        <span className="flex items-center gap-2"><CheckCircle2 className="w-3 h-3 text-[#FF1A24]" /> 600+ Professionals</span>
+                        <span className="flex items-center gap-2"><CheckCircle2 className="w-3 h-3 text-[#FF1A24]" /> Established 1978</span>
+                        <span className="flex items-center gap-2"><CheckCircle2 className="w-3 h-3 text-[#FF1A24]" /> IATF 16949 Certified</span>
                     </div>
-                    <p className="text-lg md:text-2xl text-slate-400/80 font-mont-regular leading-relaxed max-w-3xl mx-auto">
+                    <p className="text-lg md:text-xl text-slate-500 font-mont-regular leading-relaxed max-w-2xl mx-auto">
                         Arul Polymers operates state-of-the-art manufacturing hubs, combining cutting-edge technology with decades of engineering mastery to deliver world-class polymer solutions.
                     </p>
                 </motion.div>

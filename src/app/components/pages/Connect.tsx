@@ -85,7 +85,6 @@ export function Connect() {
           </motion.div>
 
           <motion.div
-            id="query-form"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -93,7 +92,7 @@ export function Connect() {
           >
              <div className="absolute top-0 right-0 w-32 h-32 bg-[#0066FF]/35 blur-3xl rounded-full" />
             <h2 className="text-2xl font-bt-headline text-slate-900 mb-8 uppercase tracking-tighter">Send Your Query</h2>
-            <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+            <form className="space-y-5">
               <div className="grid md:grid-cols-2 gap-5">
                 <div className="space-y-2">
                   <label className="text-[9px] font-bt-bold uppercase tracking-[0.3em] text-slate-400 ml-2">Name</label>
@@ -108,7 +107,7 @@ export function Connect() {
                 <label className="text-[9px] font-bt-bold uppercase tracking-[0.3em] text-slate-400 ml-2">Message</label>
                 <textarea rows={4} placeholder="How can we help you?" className="w-full bg-slate-50 border border-slate-100 rounded-2xl px-5 py-4 outline-none focus:border-[#0066FF] transition-all text-sm shadow-inner resize-none" />
               </div>
-              <button type="submit" className="w-full bg-[#0066FF] text-white font-bt-bold uppercase tracking-[0.4em] text-[10px] py-5 rounded-2xl hover:bg-[#FF1A24] transition-all duration-300 shadow-lg shadow-[#0066FF]/45 hover:shadow-xl hover:shadow-[#DF1E24]/60 active:scale-[0.98]">
+              <button className="w-full bg-[#0066FF] text-white font-bt-bold uppercase tracking-[0.4em] text-[10px] py-5 rounded-2xl hover:bg-[#FF1A24] transition-all duration-300 shadow-lg shadow-[#0066FF]/45 hover:shadow-xl hover:shadow-[#DF1E24]/60 active:scale-[0.98]">
                 Send Message
               </button>
             </form>
@@ -202,11 +201,9 @@ export function Connect() {
                                 </p>
                             </div>
 
-                            <a href="#query-form" className="w-full">
-                                <button className="w-full h-20 px-10 bg-black text-white rounded-3xl text-[10px] font-bt-bold uppercase tracking-[0.4em] hover:bg-[#E31E24] transition-all shadow-xl">
-                                    Enquire Now &rarr;
-                                </button>
-                            </a>
+                            <button className="h-20 px-10 bg-black text-white rounded-3xl text-[10px] font-bt-bold uppercase tracking-[0.4em] hover:bg-[#E31E24] transition-all shadow-xl">
+                                Enquire Now &rarr;
+                            </button>
                         </div>
                     </Card>
             </div>
@@ -228,9 +225,7 @@ export function Connect() {
                                 <div className="flex items-center gap-2 text-[10px] text-black font-bt-bold uppercase tracking-widest border-l border-[#E31E24] pl-4">EXP: {job.experience}</div>
                             </div>
                         </div>
-                        <a href="#query-form">
-                            <button className="px-10 py-5 rounded-2xl bg-slate-900 text-white text-[9px] font-bt-bold uppercase tracking-widest hover:bg-[#E31E24] transition-all">Apply Now</button>
-                        </a>
+                        <button className="px-10 py-5 rounded-2xl bg-slate-900 text-white text-[9px] font-bt-bold uppercase tracking-widest hover:bg-[#E31E24] transition-all">Apply Now</button>
                     </Card>
                 ))}
             </div>

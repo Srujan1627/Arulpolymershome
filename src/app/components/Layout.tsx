@@ -14,6 +14,7 @@ export function Layout() {
   const [connectPanelOpen, setConnectPanelOpen] = useState(false);
   const [enquiryModalOpen, setEnquiryModalOpen] = useState(false);
   const location = useLocation();
+  const isHomePage = location.pathname === "/";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -66,12 +67,12 @@ export function Layout() {
   }, [location.hash, location.pathname]);
 
   const navigation = [
-    { name: "Home", path: "/", icon: Home, color: "#00f0ff" },
+    { name: "Home", path: "/", icon: Home, color: "#0066FF" },
     { 
       name: "About Us", 
       path: "/about", 
       icon: Users, 
-      color: "#b026ff",
+      color: "#FF1A24",
       submenu: [
         { name: "Our Company", path: "/about#the-company" },
         { name: "Our History", path: "/about#about-history" },
@@ -85,7 +86,7 @@ export function Layout() {
       name: "Industries", 
       path: "/industries", 
       icon: FileText, 
-      color: "#0055ff",
+      color: "#0066FF",
       submenu: [
         { name: "Aerospace & Defence", path: "/industries/aerospace" },
         { name: "Automobile & OEM", path: "/industries/automobile" },
@@ -99,13 +100,13 @@ export function Layout() {
       name: "Facilities", 
       path: "/facilities", 
       icon: Factory, 
-      color: "#00f0ff" 
+      color: "#FF1A24" 
     },
     { 
       name: "Products", 
       path: "/products-photos", 
       icon: Package, 
-      color: "#b026ff",
+      color: "#0066FF",
       submenu: [
         { 
           name: "Aerospace & Defence", 
@@ -151,19 +152,19 @@ export function Layout() {
         }
       ]
     },
-    { name: "R&D", path: "/rd", icon: Microscope, color: "#0055ff" },
+    { name: "R&D", path: "/rd", icon: Microscope, color: "#0066FF" },
     { 
       name: "Certifications", 
       path: "/quality", 
       icon: Award, 
-      color: "#00f0ff"
+      color: "#FF1A24"
     },
-    { name: "Clients", path: "/clients", icon: Globe, color: "#b026ff" },
+    { name: "Clients", path: "/clients", icon: Globe, color: "#0066FF" },
     { 
       name: "Connect", 
       path: "/connect", 
       icon: Phone, 
-      color: "#0055ff",
+      color: "#FF1A24",
       submenu: [
         { name: "Contact Us", path: "/connect" },
         { name: "Careers", path: "/connect#careers" }
@@ -178,12 +179,20 @@ export function Layout() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-deep-black text-slate-300 selection:bg-arul-blue/50">
+    <div className={cn(
+      "min-h-screen flex flex-col selection:bg-[#00B4D8]/50",
+      isHomePage ? "bg-white text-slate-800" : "bg-white text-slate-800"
+    )}>
       {/* Light Premium Header */}
       <motion.header
-        className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-[#030617]/80 backdrop-blur-2xl shadow-[0_4px_30px_rgba(0,0,0,0.5)] py-1"
+        className={cn(
+          "fixed top-0 left-0 right-0 z-50 py-1 transition-all duration-500",
+          isHomePage 
+            ? "bg-[#0A192F] border-b-2 border-[#00B4D8] shadow-lg" 
+            : "bg-[#1A1625] border-b border-white/10 shadow-2xl"
+        )}
         style={{ 
-          backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px)",
+          backgroundImage: isHomePage ? "none" : "radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px)",
           backgroundSize: "24px 24px"
         }}
         initial={{ y: -100 }}
@@ -207,18 +216,18 @@ export function Layout() {
                 />
               </div>
               <div id="logo-fallback" className="hidden items-center text-3xl font-bt-bold tracking-tighter">
-                <span className="text-[#00f0ff] drop-shadow-[0_0_10px_rgba(0,240,255,0.5)]">ARUL</span>
-                <span className="text-[#b026ff] ml-1 drop-shadow-[0_0_10px_rgba(176,38,255,0.5)]">POLYMERS</span>
+                <span className="text-[#0066FF]">ARUL</span>
+                <span className="text-[#FF1A24] ml-1">POLYMERS</span>
               </div>
             </Link>
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-1 lg:gap-2">
                {navigation.map((item, idx) => {
-                 const isRed = item.color === "#b026ff";
+                 const isRed = item.color === "#FF1A24";
                  const glowGradient = isRed 
-                    ? "radial-gradient(circle, rgba(176,38,255,0.3) 0%, transparent 70%)"
-                    : "radial-gradient(circle, rgba(0,240,255,0.3) 0%, transparent 70%)";
+                    ? "radial-gradient(circle, rgba(255,26,36,0.3) 0%, transparent 70%)"
+                    : "radial-gradient(circle, rgba(0,102,255,0.3) 0%, transparent 70%)";
                  
                  return (
                   <div key={item.name} className="relative group/nav">
@@ -250,7 +259,7 @@ export function Layout() {
                         <motion.div
                           className={cn(
                             "flex items-center gap-1.5 px-2 lg:px-4 py-1.5 relative z-10 transition-all duration-300 rounded-xl whitespace-nowrap",
-                            isActive(item.path) ? "bg-white/10 border border-white/5 shadow-[0_0_15px_rgba(255,255,255,0.1)]" : ""
+                            isActive(item.path) ? "bg-slate-100/80" : ""
                           )}
                           variants={{
                             initial: { rotateX: 0, opacity: 1 },
@@ -260,7 +269,9 @@ export function Layout() {
                           style={{ 
                             transformStyle: "preserve-3d",
                             transformOrigin: "center bottom",
-                            color: isActive(item.path) ? item.color : '#94a3b8'
+                            color: isHomePage 
+                              ? (isActive(item.path) ? "#00B4D8" : "#FFFFFF")
+                              : (isActive(item.path) ? item.color : "#94a3b8")
                           }}
                         >
                            <item.icon className="w-4 h-4" />
@@ -280,7 +291,7 @@ export function Layout() {
                             transformStyle: "preserve-3d",
                             transformOrigin: "center top",
                             rotateX: 90,
-                            color: item.color
+                            color: isHomePage ? "#00B4D8" : item.color
                           }}
                         >
                            <item.icon className="w-4 h-4" />
@@ -293,7 +304,7 @@ export function Layout() {
                     {/* Dropdown Menu */}
                     {item.submenu && (
                       <div className="absolute top-full left-0 mt-2 opacity-0 invisible group-hover/nav:opacity-100 group-hover/nav:visible transition-all duration-300 translate-y-2 group-hover/nav:translate-y-0 z-50">
-                        <div className="bg-[#0A0A0A]/90 border border-white/10 rounded-2xl shadow-[0_0_40px_rgba(0,240,255,0.1)] p-3 min-w-[220px] backdrop-blur-3xl">
+                        <div className="bg-[#1A1625] border border-white/10 rounded-2xl shadow-2xl p-3 min-w-[220px] backdrop-blur-xl">
                            {item.submenu.map((sub: any) => (
                              <div key={sub.name} className="relative group/sub group-hover/nav:block">
                                <Link
@@ -309,17 +320,17 @@ export function Layout() {
                                
                                {sub.subitems && (
                                  <div className="absolute left-full top-[-10px] ml-1 opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-300 translate-x-2 group-hover/sub:translate-x-0 z-[60]">
-                                    <div className="bg-[#0A0A0A]/90 border border-white/10 rounded-2xl shadow-[0_0_40px_rgba(176,38,255,0.1)] p-3 min-w-[260px] flex flex-col gap-1 backdrop-blur-3xl">
-                                       <div className="px-4 py-2 mb-1 border-b border-white/5">
-                                          <div className="text-[8px] font-bt-bold text-[#b026ff] uppercase tracking-[0.2em]">{sub.name} Specializations</div>
+                                    <div className="bg-[#1A1625] border border-white/10 rounded-2xl shadow-2xl p-3 min-w-[260px] flex flex-col gap-1 backdrop-blur-xl">
+                                       <div className="px-4 py-2 mb-1 border-b border-slate-50">
+                                          <div className="text-[8px] font-bt-bold text-[#E31E24] uppercase tracking-[0.2em]">{sub.name} Specializations</div>
                                        </div>
                                        {sub.subitems.map((product: any) => (
                                          <Link
                                            key={product.name}
                                            to={product.path}
-                                           className="px-4 py-2.5 rounded-lg text-[9px] font-bt-bold text-slate-400 hover:text-[#00f0ff] hover:bg-white/5 transition-all uppercase tracking-tight flex items-center gap-2 hover:shadow-[inset_0_0_15px_rgba(0,240,255,0.05)]"
+                                           className="px-4 py-2.5 rounded-lg text-[9px] font-bt-bold text-slate-400 hover:text-[#0066FF] hover:bg-white/5 transition-all uppercase tracking-tight flex items-center gap-2"
                                          >
-                                           <div className="w-1 h-1 rounded-full bg-slate-500 group-hover:bg-[#00f0ff]" />
+                                           <div className="w-1 h-1 rounded-full bg-slate-200" />
                                            {product.name}
                                          </Link>
                                        ))}
@@ -334,6 +345,19 @@ export function Layout() {
                   </div>
                  );
                })}
+            </div>
+            <div className="hidden md:flex items-center gap-4 ml-4">
+               <button
+                  onClick={() => setEnquiryModalOpen(true)}
+                  className={cn(
+                    "font-bt-bold uppercase tracking-[0.2em] text-[11px] items-center gap-2 group transition-all duration-500 flex px-8 py-3 rounded-[5px] shadow-lg",
+                    isHomePage 
+                      ? "bg-[#00B4D8] text-[#0A192F] hover:bg-white" 
+                      : "bg-[#00B4D8] text-[#0A192F] hover:bg-white"
+                  )}
+               >
+                 Get Quote
+               </button>
             </div>
 
             {/* Mobile Menu Button */}
@@ -391,7 +415,7 @@ export function Layout() {
                                <Link 
                                   to={sub.path} 
                                   onClick={() => !sub.subitems && setMobileMenuOpen(false)}
-                                  className="block py-3 px-5 text-[10px] font-bt-bold text-slate-400 hover:text-[#0066FF] uppercase tracking-widest"
+                                  className="block py-3 px-5 text-[10px] font-bt-bold text-slate-400 hover:text-[#00B4D8] uppercase tracking-widest"
                                >
                                  {sub.name}
                                </Link>
@@ -432,7 +456,7 @@ export function Layout() {
       <div className="fixed left-0 top-1/2 -translate-y-1/2 z-[100] group">
         <div 
           onClick={() => setEnquiryModalOpen(true)}
-          className="bg-gradient-to-br from-[#00f0ff] to-[#0055ff] shadow-[0_0_20px_rgba(0,240,255,0.4)] text-[#030617] flex flex-col items-center justify-center py-5 md:py-8 px-2 md:px-3 rounded-r-2xl transition-all duration-300 hover:pr-6 cursor-pointer border border-white/20 border-l-0"
+          className="bg-gradient-to-br from-[#FF1A24] to-[#0066FF] text-white flex flex-col items-center justify-center py-5 md:py-8 px-2 md:px-3 rounded-r-2xl shadow-xl transition-all duration-300 hover:pr-6 cursor-pointer border border-white/40 border-l-0"
           title="Online Enquiry"
         >
           <div className="flex flex-col items-center gap-2 md:gap-4">
@@ -458,7 +482,7 @@ export function Layout() {
             <motion.div 
               initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="fixed left-0 top-0 bottom-0 w-full max-w-sm bg-[#050505]/95 backdrop-blur-3xl border-r border-[#00f0ff]/20 z-[160] shadow-[10px_0_50px_rgba(0,240,255,0.1)] p-12 overflow-y-auto"
+              className="fixed left-0 top-0 bottom-0 w-full max-w-sm bg-white z-[160] shadow-6xl p-12 overflow-y-auto"
             >
               <button 
                 onClick={() => setConnectPanelOpen(false)}
@@ -469,31 +493,31 @@ export function Layout() {
               
               <div className="space-y-12">
                 <div>
-                  <div className="text-[10px] font-black uppercase tracking-[0.3em] text-[#00f0ff] mb-4 drop-shadow-[0_0_8px_rgba(0,240,255,0.8)]">Get in Touch</div>
-                  <h3 className="text-3xl font-bt-headline text-white uppercase tracking-tighter">Let's Connect</h3>
-                  <div className="h-1 w-12 bg-[#b026ff] mt-4 shadow-[0_0_10px_rgba(176,38,255,0.8)]" />
+                  <div className="text-[10px] font-black uppercase tracking-[0.3em] text-[#0066FF] mb-4">Get in Touch</div>
+                  <h3 className="text-3xl font-bt-headline text-slate-900 uppercase tracking-tighter">Let's Connect</h3>
+                  <div className="h-1 w-12 bg-[#FF1A24] mt-4" />
                 </div>
 
                 <div className="space-y-8">
-                  <div className="p-6 rounded-3xl bg-white/5 border border-white/5 group transition-all hover:bg-white/10 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)] hover:border-[#00f0ff]/40">
+                  <div className="p-6 rounded-3xl bg-slate-50 border border-slate-100 group transition-all hover:bg-white hover:shadow-xl hover:border-[#0066FF]/20">
                     <div className="flex items-center gap-4 mb-4">
-                      <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#00f0ff] shadow-sm"><Phone className="w-5 h-5" /></div>
-                      <div className="text-[11px] font-black uppercase tracking-widest text-slate-400 group-hover:text-white transition-colors">Call Us</div>
+                      <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-[#0066FF] shadow-sm"><Phone className="w-5 h-5" /></div>
+                      <div className="text-[11px] font-black uppercase tracking-widest text-slate-400">Call Us</div>
                     </div>
                     <div className="space-y-2">
-                       <a href="tel:+919994555845" className="block text-xl font-bt-bold text-slate-200 hover:text-[#00f0ff] hover:drop-shadow-[0_0_8px_rgba(0,240,255,0.8)] transition-all">+91 99945 55845</a>
-                       <a href="tel:+919600989533" className="block text-xl font-bt-bold text-slate-200 hover:text-[#00f0ff] hover:drop-shadow-[0_0_8px_rgba(0,240,255,0.8)] transition-all">+91 96009 89533</a>
+                       <a href="tel:+919994555845" className="block text-xl font-bt-bold text-slate-900 hover:text-[#0066FF] transition-colors">+91 99945 55845</a>
+                       <a href="tel:+919600989533" className="block text-xl font-bt-bold text-slate-900 hover:text-[#0066FF] transition-colors">+91 96009 89533</a>
                     </div>
                   </div>
 
-                  <div className="p-6 rounded-3xl bg-white/5 border border-white/5 group transition-all hover:bg-white/10 hover:shadow-[0_0_30px_rgba(176,38,255,0.1)] hover:border-[#b026ff]/40">
+                  <div className="p-6 rounded-3xl bg-slate-50 border border-slate-100 group transition-all hover:bg-white hover:shadow-xl hover:border-[#FF1A24]/20">
                     <div className="flex items-center gap-4 mb-4">
-                      <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#b026ff] shadow-sm"><Mail className="w-5 h-5" /></div>
-                      <div className="text-[11px] font-black uppercase tracking-widest text-slate-400 group-hover:text-white transition-colors">Email Us</div>
+                      <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-[#FF1A24] shadow-sm"><Mail className="w-5 h-5" /></div>
+                      <div className="text-[11px] font-black uppercase tracking-widest text-slate-400">Email Us</div>
                     </div>
                     <div className="space-y-2">
-                       <a href="mailto:bdh@arulpolymers.com" className="block text-sm font-bt-bold text-slate-200 hover:text-[#b026ff] hover:drop-shadow-[0_0_8px_rgba(176,38,255,0.8)] transition-all">bdh@arulpolymers.com</a>
-                       <a href="mailto:gm.marketing@arulpolymers.com" className="block text-sm font-bt-bold text-slate-200 hover:text-[#b026ff] hover:drop-shadow-[0_0_8px_rgba(176,38,255,0.8)] transition-all">gm.marketing@arulpolymers.com</a>
+                       <a href="mailto:bdh@arulpolymers.com" className="block text-sm font-bt-bold text-slate-900 hover:text-[#FF1A24] transition-colors">bdh@arulpolymers.com</a>
+                       <a href="mailto:gm.marketing@arulpolymers.com" className="block text-sm font-bt-bold text-slate-900 hover:text-[#FF1A24] transition-colors">gm.marketing@arulpolymers.com</a>
                     </div>
                   </div>
                 </div>
@@ -502,9 +526,9 @@ export function Layout() {
                    <div className="text-[9px] font-black uppercase tracking-[0.4em] text-slate-300">Social Networks</div>
                    <div className="flex gap-4">
                       {[
-                        { icon: <Facebook className="w-5 h-5" />, href: 'https://facebook.com/arulpolymers', color: 'hover:shadow-[0_0_15px_rgba(0,85,255,0.5)] hover:border-[#0055ff] hover:text-[#0055ff]' },
-                        { icon: <Linkedin className="w-5 h-5" />, href: 'https://linkedin.com/company/arulpolymers', color: 'hover:shadow-[0_0_15px_rgba(0,102,255,0.5)] hover:border-[#0066FF] hover:text-[#0066FF]' },
-                        { icon: <Twitter className="w-5 h-5" />, href: 'https://x.com/arulpolymers', color: 'hover:shadow-[0_0_15px_rgba(255,255,255,0.5)] hover:border-white hover:text-white' }
+                        { icon: <Facebook className="w-5 h-5" />, href: 'https://facebook.com/arulpolymers', color: 'hover:bg-[#0066FF]' },
+                        { icon: <Linkedin className="w-5 h-5" />, href: 'https://linkedin.com/company/arulpolymers', color: 'hover:bg-[#0066FF]' },
+                        { icon: <Twitter className="w-5 h-5" />, href: 'https://x.com/arulpolymers', color: 'hover:bg-slate-950' }
                       ].map((social, idx) => (
                         <a key={idx} href={social.href} target="_blank" className={`w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 transition-all hover:text-white hover:border-transparent ${social.color}`}>{social.icon}</a>
                       ))}
@@ -525,7 +549,7 @@ export function Layout() {
             />
             <motion.div 
               initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }}
-              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-xl bg-[#050505]/90 z-[160] shadow-[0_0_100px_rgba(0,240,255,0.15)] rounded-[3rem] p-12 overflow-hidden border border-[#00f0ff]/20 backdrop-blur-3xl"
+              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-xl bg-white z-[160] shadow-7xl rounded-[3rem] p-12 overflow-hidden"
             >
               <button 
                 onClick={() => setEnquiryModalOpen(false)}
@@ -535,8 +559,8 @@ export function Layout() {
               </button>
 
               <div className="mb-10">
-                <div className="text-[10px] font-black uppercase tracking-[0.3em] text-[#00f0ff] mb-3 drop-shadow-[0_0_5px_rgba(0,240,255,0.5)]">Online Enquiry</div>
-                <h3 className="text-3xl font-bt-headline text-white uppercase tracking-tighter">Business Request</h3>
+                <div className="text-[10px] font-black uppercase tracking-[0.3em] text-[#0066FF] mb-3">Online Enquiry</div>
+                <h3 className="text-3xl font-bt-headline text-slate-900 uppercase tracking-tighter">Business Request</h3>
               </div>
 
               <form className="space-y-6" onSubmit={(e) => { e.preventDefault(); setEnquiryModalOpen(false); }}>
@@ -577,10 +601,13 @@ export function Layout() {
       </AnimatePresence>
 
       {/* Footer */}
-      <footer id="footer" className="bg-[#02040A] text-white pt-12 pb-12 overflow-hidden relative border-t border-white/5">
+      <footer id="footer" className={cn(
+        "pt-12 pb-12 overflow-hidden relative",
+        isHomePage ? "bg-[#0A192F] text-white" : "bg-slate-900 text-white"
+      )}>
         {/* Subtle Background Glow */}
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#00f0ff]/10 blur-[150px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#b026ff]/10 blur-[150px] rounded-full pointer-events-none" />
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#0066FF]/25 blur-[100px] rounded-full pointer-events-none" />
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#FF1A24]/20 blur-[100px] rounded-full pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">

@@ -30,7 +30,7 @@ export function Industries() {
             desc: "CEMILAC & DGAQA approved. Engineering critical homing head separators for VARUNASTRA torpedoes.",
             specs: ["CEMILAC Approved", "DGAQA Certified", ">550 MΩ Insulation"],
             clients: ["HAL", "BDL", "BEL", "BEML"],
-            color: "#1CE1DB", // Inverted from #E31E24
+            color: "#E31E24", 
             image: "https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&q=80&w=1200" 
         },
         { 
@@ -40,7 +40,7 @@ export function Industries() {
             desc: "Precision engine mounts, gaskets, and specialized seals",
             specs: ["IATF 16949:2016", "ISO 9001:2015", "NBR+PVC Expert"],
             clients: ["TVS Motors", "Scania", "Volvo", "Bharat Benz"],
-            color: "#FF9900", // Inverted from #0066FF
+            color: "#0066FF", 
             image: "https://images.unsplash.com/photo-1581092580497-e0d23cb614c2?auto=format&fit=crop&q=80&w=1200" 
         },
         { 
@@ -50,7 +50,7 @@ export function Industries() {
             desc: "Ball Mill Liners, impact bars, and heavy-duty wear protection",
             specs: ["MillTraj™ Analytics", "Ceramic (RBC) Liners", "80 Kg/cm Tear Strength"],
             clients: ["JSW Steel", "Jindal Steel", "AMNS India"],
-            color: "#00E5DB", // Inverted from #FF1A24
+            color: "#FF1A24", 
             image: "https://images.unsplash.com/photo-1578308818056-b0973b6a1524?auto=format&fit=crop&q=80&w=1200" 
         },
         { 
@@ -60,7 +60,7 @@ export function Industries() {
             desc: "WRAS-approved potable water solutions and seals",
             specs: ["WRAS Approved", "BS EN 681-1", "60°C Temp Rating"],
             clients: ["Suez", "Veolia", "Wipro Water", "Ion Exchange"],
-            color: "#FF7F4F", // Inverted from #0080B0
+            color: "#0080B0", 
             image: "https://images.unsplash.com/photo-1447433589675-4aaa569f3e05?auto=format&fit=crop&q=80&w=1200" 
         },
         { 
@@ -70,7 +70,7 @@ export function Industries() {
             desc: "Advanced Chloro/Bromo Butyl lining for Flue Gas Desulfurization (FGD) and corrosive acid handling.",
             specs: ["Corrosive Protection", "FGD Specialists", "Acid Hose Design"],
             clients: ["Reliance Industries", "L&T", "Adani Power"],
-            color: "#F0E8D5", // Inverted from #0F172A
+            color: "#0F172A", 
             image: "https://images.unsplash.com/photo-1473215233158-b80c36f2e825?auto=format&fit=crop&q=80&w=1200" 
         },
         { 
@@ -80,7 +80,7 @@ export function Industries() {
             desc: "High-durability molded components for modern farming machinery and food processing logistics.",
             specs: ["Weather Resistant", "Precision Molded", "Food-Grade Safe"],
             clients: ["TVS Agri", "BMM", "Local OEMs"],
-            color: "#E99ACB", // Inverted from #166534
+            color: "#166534", 
             image: "https://images.unsplash.com/photo-1495107336059-ed25872736b1?auto=format&fit=crop&q=80&w=1200" 
         },
         { 
@@ -90,13 +90,13 @@ export function Industries() {
             desc: "Industry-leading Impact Bars and Arul Bond CV720 adhesives for staple fiber and caustic soda plants.",
             specs: ["Impact Bar Tech", "CV720 Adhesive", "Ceramic Lagging"],
             clients: ["Grasim", "Lenzing", "IFFCO", "Atul Ltd"],
-            color: "#9B8B74", // Inverted from #64748b
+            color: "#64748b", 
             image: "https://images.unsplash.com/photo-1542385151-efd9000785a0?auto=format&fit=crop&q=80&w=1200" 
         },
     ];
 
     return (
-        <div className="bg-black text-slate-300 min-h-screen pt-32 pb-24 font-bt-regular overflow-x-hidden">
+        <div className="bg-white text-slate-900 min-h-screen pt-32 pb-24 font-bt-regular overflow-x-hidden">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 
                 {/* Hero Section */}
@@ -134,7 +134,7 @@ export function Industries() {
                             viewport={{ once: true }}
                             className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-white/10 border border-white/20 text-white text-[11px] font-bt-bold uppercase tracking-[0.5em] mb-12 shadow-2xl backdrop-blur-md"
                         >
-                            <div className="w-1.5 h-1.5 rounded-full bg-[#1CE1DB] animate-pulse" />
+                            <div className="w-1.5 h-1.5 rounded-full bg-[#E31E24] animate-pulse" />
                             Global Industries We Transform
                         </motion.div>
                         
@@ -146,7 +146,7 @@ export function Industries() {
                             className="text-4xl md:text-7xl font-bt-headline mb-10 leading-[1] tracking-tighter uppercase max-w-5xl mx-auto"
                         >
                             <span className="text-white">Industrial</span> <br /> 
-                            <span className="bg-gradient-to-r from-[#1CE1DB] to-[#FF9900] bg-clip-text text-transparent">Excellence</span> <span className="text-white">Redefined.</span>
+                            <span className="bg-gradient-to-r from-[#FF1A24] to-[#0066FF] bg-clip-text text-transparent">Excellence</span> <span className="text-white">Redefined.</span>
                         </motion.h1>
 
                         <motion.p 
@@ -201,9 +201,9 @@ export function Industries() {
                                     </div>
                                     <div className="space-y-4 flex-1">
                                         <div className="flex items-start gap-2">
-                                            <div className="w-1 h-6 bg-gradient-to-b from-transparent via-[#1CE1DB] to-transparent rounded-full mt-1 shrink-0" />
+                                            <div className="w-1 h-6 bg-gradient-to-b from-transparent via-[#E31E24] to-transparent rounded-full mt-1 shrink-0" />
                                             <div>
-                                                <div className="text-[9px] font-bt-bold text-[#1CE1DB] uppercase tracking-[0.4em] mb-1 leading-tight">{item.title}</div>
+                                                <div className="text-[9px] font-bt-bold text-[#E31E24] uppercase tracking-[0.4em] mb-1 leading-tight">{item.title}</div>
                                                 <div className="text-xl font-bt-bold text-white uppercase tracking-tight leading-none">{item.subtitle}</div>
                                             </div>
                                         </div>
@@ -233,11 +233,11 @@ export function Industries() {
                             {/* Abstract decorative element */}
                             <div className="absolute -top-10 -left-10 w-40 h-40 bg-[#0066FF]/25 rounded-full blur-3xl group-hover:bg-[#E31E24]/30 transition-colors duration-700" />
                             
-                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[#1CE1DB] text-[10px] font-bt-bold uppercase tracking-[0.2em] mb-6 relative z-10">
+                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-[#E31E24] text-[10px] font-bt-bold uppercase tracking-[0.2em] mb-6 relative z-10">
                                 <Zap className="w-3 h-3" /> Technical Prowess
                             </div>
-                            <h2 className="text-4xl md:text-6xl font-bt-headline text-white mb-12 uppercase tracking-tighter leading-none relative z-10 font-normal">
-                                Manufacturing <br /> <span className="text-[#FF9900]">Mastery.</span>
+                            <h2 className="text-4xl md:text-6xl font-bt-headline text-slate-900 mb-12 uppercase tracking-tighter leading-none relative z-10 font-normal">
+                                Manufacturing <br /> <span className="text-[#0066FF]">Mastery.</span>
                             </h2>
                             
                             <div className="grid grid-cols-2 gap-6 relative z-10">
@@ -247,21 +247,21 @@ export function Industries() {
                                     { label: "Calendering Output", val: 200, unit: "T+", sub: "Sheet Precision", icon: <LayoutGrid className="w-4 h-4" /> },
                                     { label: "Skilled Force", val: 600, unit: "+", sub: "Professionals", icon: <Globe2 className="w-4 h-4" /> }
                                 ].map((stat, i) => (
-                                    <div key={i} className="group/stat relative p-8 bg-[#0A0A0A] border border-white/5 rounded-[2.5rem] shadow-2xl hover:border-[#FF9900]/30 transition-all duration-500 hover:-translate-y-2 overflow-hidden">
-                                        <div className="absolute -top-[10%] -right-[10%] w-[40%] h-[40%] bg-[#FF9900]/10 rounded-full blur-xl group-hover/stat:bg-[#FF9900]/20 transition-colors" />
+                                    <div key={i} className="group/stat relative p-8 bg-white border border-slate-100 rounded-[2.5rem] shadow-xl shadow-slate-200/80 hover:border-[#0066FF]/30 transition-all duration-500 hover:-translate-y-2 overflow-hidden">
+                                        <div className="absolute -top-[10%] -right-[10%] w-[40%] h-[40%] bg-[#0066FF]/25 rounded-full blur-xl group-hover/stat:bg-[#0066FF]/40 transition-colors" />
                                         
                                         <div className="flex items-center justify-between mb-4">
-                                            <div className="p-2 rounded-xl bg-white/5 text-slate-500 group-hover/stat:text-[#FF9900] group-hover/stat:bg-[#FF9900]/20 transition-colors">
+                                            <div className="p-2 rounded-xl bg-slate-50 text-slate-400 group-hover/stat:text-[#0066FF] group-hover/stat:bg-[#0066FF]/25 transition-colors">
                                                 {stat.icon}
                                             </div>
-                                            <span className="text-[8px] font-bt-bold text-slate-500 uppercase tracking-widest leading-none bg-white/5 px-2 py-1 rounded-full">{stat.sub}</span>
+                                            <span className="text-[8px] font-bt-bold text-slate-300 uppercase tracking-widest leading-none bg-slate-50 px-2 py-1 rounded-full">{stat.sub}</span>
                                         </div>
                                         
                                         <div className="flex items-baseline gap-1">
-                                            <div className="text-4xl md:text-5xl font-bt-bold text-white tracking-tighter">
+                                            <div className="text-4xl md:text-5xl font-bt-bold text-slate-900 tracking-tighter">
                                                 <CountUp end={stat.val} duration={2.5} enableScrollSpy scrollSpyOnce />
                                             </div>
-                                            <span className="text-lg font-bt-bold text-[#1CE1DB]">{stat.unit}</span>
+                                            <span className="text-lg font-bt-bold text-[#E31E24]">{stat.unit}</span>
                                         </div>
 
                                         <div className="mt-2 text-[10px] font-bt-bold text-slate-500 uppercase tracking-widest leading-tight">{stat.label}</div>
@@ -271,7 +271,7 @@ export function Industries() {
                         </div>
 
                         <div className="relative mt-20 lg:mt-0">
-                            <div className="relative rounded-[4rem] overflow-hidden shadow-2xl group/img border-[12px] border-white/5">
+                            <div className="relative rounded-[4rem] overflow-hidden shadow-2xl group/img border-[12px] border-white">
                                 <ImageWithFallback
                                     src="/images/a.png"
                                     alt="Manufacturing Facility"
@@ -281,7 +281,7 @@ export function Industries() {
 
                                 <div className="absolute bottom-10 left-10 right-10 p-8 bg-white/30 backdrop-blur-2xl rounded-3xl border border-white/45">
                                     <div className="flex items-center gap-3 mb-6">
-                                        <div className="w-1.5 h-1.5 rounded-full bg-[#1CE1DB] animate-pulse" />
+                                        <div className="w-1.5 h-1.5 rounded-full bg-[#E31E24] animate-pulse" />
                                         <p className="text-white text-[10px] font-bt-bold uppercase tracking-[0.3em] text-left">Precision Matrix Hub</p>
                                     </div>
                                     <div className="flex flex-wrap gap-2">
@@ -295,13 +295,13 @@ export function Industries() {
                             </div>
 
                             {/* Floating decorative card */}
-                            <div className="absolute -top-12 -right-8 p-6 bg-[#0A0A0A] rounded-[2rem] shadow-2xl border border-white/5 hidden md:flex items-center gap-4">
-                                <div className="w-10 h-10 rounded-full bg-[#FF9900]/20 flex items-center justify-center">
-                                    <ShieldCheck className="w-5 h-5 text-[#FF9900]" />
+                            <div className="absolute -top-12 -right-8 p-6 bg-white rounded-[2rem] shadow-2xl border border-slate-100 hidden md:flex items-center gap-4">
+                                <div className="w-10 h-10 rounded-full bg-[#0066FF]/35 flex items-center justify-center">
+                                    <ShieldCheck className="w-5 h-5 text-[#0066FF]" />
                                 </div>
                                 <div>
-                                    <div className="text-lg font-bt-bold text-white leading-none">ISO 9001</div>
-                                    <div className="text-[8px] font-bt-bold text-slate-500 uppercase tracking-widest mt-1 text-left">Quality Assured</div>
+                                    <div className="text-lg font-bt-bold text-slate-900 leading-none">ISO 9001</div>
+                                    <div className="text-[8px] font-bt-bold text-slate-400 uppercase tracking-widest mt-1 text-left">Quality Assured</div>
                                 </div>
                             </div>
                         </div>
@@ -322,29 +322,29 @@ export function Industries() {
                             whileHover={{ y: -5 }}
                             className="lg:col-span-4 rounded-[4rem] overflow-hidden shadow-xl"
                         >
-                            <PixelCard variant="pink" colors="#1CE1DB,#0891B2,#E0F2FE" className="w-full h-full p-10 bg-[#0A0A0A] border border-white/5 rounded-[4rem]">
+                            <PixelCard variant="pink" colors="#E31E24,#991B1B,#fecdd3" className="w-full h-full p-10 bg-red-50 border border-red-100 rounded-[4rem]">
                                 <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
-                                    <Beaker className="w-32 h-32 text-[#1CE1DB]" />
+                                    <Beaker className="w-32 h-32 text-[#E31E24]" />
                                 </div>
                                 
-                                <h3 className="text-3xl font-bt-headline mb-8 uppercase tracking-tighter leading-tight text-white">
+                                <h3 className="text-3xl font-bt-headline mb-8 uppercase tracking-tighter leading-tight text-slate-900">
                                     Specialized <br />Process Focus
                                 </h3>
                                 
                                 <div className="space-y-6">
                                     {[
-                                        { name: "Staple Fiber & Viscose", icon: <CheckCircle2 className="w-4 h-4 text-[#1CE1DB]/40" /> },
-                                        { name: "Caustic Soda Industries", icon: <CheckCircle2 className="w-4 h-4 text-[#1CE1DB]/40" /> },
-                                        { name: "Fertilizer PAP/DAP Plants", icon: <CheckCircle2 className="w-4 h-4 text-[#1CE1DB]/40" /> }
+                                        { name: "Staple Fiber & Viscose", icon: <CheckCircle2 className="w-4 h-4 text-[#E31E24]/40" /> },
+                                        { name: "Caustic Soda Industries", icon: <CheckCircle2 className="w-4 h-4 text-[#E31E24]/40" /> },
+                                        { name: "Fertilizer PAP/DAP Plants", icon: <CheckCircle2 className="w-4 h-4 text-[#E31E24]/40" /> }
                                     ].map(item => (
-                                        <div key={item.name} className="flex items-start gap-4 p-4 rounded-3xl bg-black/40 border border-white/5 hover:border-[#1CE1DB]/30 transition-all cursor-default shadow-sm relative z-20">
+                                        <div key={item.name} className="flex items-start gap-4 p-4 rounded-3xl bg-white border border-red-100/50 hover:border-[#E31E24]/30 transition-all cursor-default shadow-sm relative z-20">
                                             <div className="mt-1">{item.icon}</div>
-                                            <span className="text-sm font-bt-bold uppercase tracking-tighter text-slate-300">{item.name}</span>
+                                            <span className="text-sm font-bt-bold uppercase tracking-tighter text-slate-700">{item.name}</span>
                                         </div>
                                     ))}
                                 </div>
                                 
-                                <div className="mt-10 pt-8 border-t border-white/5">
+                                <div className="mt-10 pt-8 border-t border-red-100">
                                     <p className="text-slate-500 text-xs font-mont-regular leading-relaxed italic">
                                         "Mastering corrosive protection (H₂SO₄, Na₂SO₄, ZnSO₄) at extreme temperatures."
                                     </p>
@@ -358,18 +358,18 @@ export function Industries() {
                                 whileHover={{ y: -5 }}
                                 className="rounded-[4rem] overflow-hidden shadow-xl"
                             >
-                                <PixelCard variant="blue" className="w-full h-full p-10 bg-[#0A0A0A] border border-white/5 rounded-[4rem]">
+                                <PixelCard variant="blue" className="w-full h-full p-10 bg-white border border-slate-100 rounded-[4rem]">
                                     <div>
-                                        <div className="w-12 h-12 rounded-2xl bg-orange-500/10 flex items-center justify-center text-[#FF9900] mb-8 group-hover:bg-[#FF9900] group-hover:text-white transition-all duration-500">
+                                        <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-[#0066FF] mb-8 group-hover:bg-[#0066FF] group-hover:text-white transition-all duration-500">
                                             <Compass className="w-6 h-6" />
                                         </div>
-                                        <h3 className="text-2xl font-bt-headline text-white mb-4 uppercase tracking-tighter">Bulk Material <span className="text-[#FF9900]">Expertise</span></h3>
-                                        <p className="text-slate-400 text-sm font-mont-regular leading-relaxed">
-                                            High Alumina Ceramic Lagging for <span className="text-[#FF9900] font-bt-bold">HEAD and TAIL</span> pulleys, ensuring zero belt slippage in wet/muddy conditions.
+                                        <h3 className="text-2xl font-bt-headline text-slate-900 mb-4 uppercase tracking-tighter">Bulk Material <span className="text-[#0066FF]">Expertise</span></h3>
+                                        <p className="text-slate-500 text-sm font-mont-regular leading-relaxed">
+                                            High Alumina Ceramic Lagging for <span className="text-[#0066FF] font-bt-bold">HEAD and TAIL</span> pulleys, ensuring zero belt slippage in wet/muddy conditions.
                                         </p>
                                     </div>
                                     <div className="mt-8 flex items-center gap-2 group-hover:translate-x-2 transition-transform duration-500">
-                                        <ArrowUpRight className="w-3 h-3 text-[#FF9900]" />
+                                        <ArrowUpRight className="w-3 h-3 text-[#0066FF]" />
                                     </div>
                                 </PixelCard>
                             </motion.div>
@@ -378,18 +378,18 @@ export function Industries() {
                                 whileHover={{ y: -5 }}
                                 className="rounded-[4rem] overflow-hidden shadow-xl"
                             >
-                                <PixelCard variant="blue" colors="#f1f5f9,#cbd5e1,#E31E24" className="w-full h-full p-10 bg-[#0A0A0A] border border-white/5 rounded-[4rem]">
+                                <PixelCard variant="blue" colors="#f1f5f9,#cbd5e1,#E31E24" className="w-full h-full p-10 bg-white border border-slate-100 rounded-[4rem]">
                                     <div>
-                                        <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center text-[#1CE1DB] mb-8 group-hover:bg-[#1CE1DB] group-hover:text-white transition-all duration-500">
+                                        <div className="w-12 h-12 rounded-2xl bg-red-50 flex items-center justify-center text-[#E31E24] mb-8 group-hover:bg-[#E31E24] group-hover:text-white transition-all duration-500">
                                             <Pickaxe className="w-6 h-6" />
                                         </div>
-                                        <h3 className="text-2xl font-bt-headline text-white mb-4 uppercase tracking-tighter">Mill Liner <span className="text-[#1CE1DB]">Lifecycle</span></h3>
-                                        <p className="text-slate-400 text-sm font-mont-regular leading-relaxed">
-                                            Right-design components reduce noise, lower energy costs, and increase grinding efficiency for <span className="text-[#1CE1DB] font-bt-bold">Iron and Zinc</span> mines.
+                                        <h3 className="text-2xl font-bt-headline text-slate-900 mb-4 uppercase tracking-tighter">Mill Liner <span className="text-[#E31E24]">Lifecycle</span></h3>
+                                        <p className="text-slate-500 text-sm font-mont-regular leading-relaxed">
+                                            Right-design components reduce noise, lower energy costs, and increase grinding efficiency for <span className="text-[#E31E24] font-bt-bold">Iron and Zinc</span> mines.
                                         </p>
                                     </div>
                                     <div className="mt-8 flex items-center gap-2 group-hover:translate-x-2 transition-transform duration-500">
-                                        <ArrowUpRight className="w-3 h-3 text-[#1CE1DB]" />
+                                        <ArrowUpRight className="w-3 h-3 text-[#E31E24]" />
                                     </div>
                                 </PixelCard>
                             </motion.div>
@@ -398,34 +398,34 @@ export function Industries() {
                             <motion.div 
                                 className="md:col-span-2 overflow-hidden rounded-[3.5rem] shadow-xl"
                             >
-                                <PixelCard variant="pink" colors="#ECFEFF,#A5F3FC,#1CE1DB" className="w-full h-full p-10 bg-[#0A0A0A] border border-white/5 rounded-[3.5rem]">
+                                <PixelCard variant="pink" colors="#fee2e2,#fecaca,#FF1A24" className="w-full h-full p-10 bg-red-50 border border-red-100 rounded-[3.5rem]">
                                     <div className="flex flex-col md:flex-row items-center justify-between gap-10 relative z-10">
                                         <div className="flex flex-col sm:flex-row gap-8 md:gap-16 items-center md:items-start">
                                             <div className="flex flex-col items-center md:items-start text-center md:text-left">
-                                                <div className="flex items-center gap-2 text-[#1CE1DB] mb-2 opacity-95">
+                                                <div className="flex items-center gap-2 text-[#FF1A24] mb-2 opacity-95">
                                                     <Globe className="w-4 h-4" />
                                                     <p className="text-[9px] font-bt-bold uppercase tracking-widest">Global Reach</p>
                                                 </div>
-                                                <p className="text-4xl md:text-5xl font-bt-headline uppercase tracking-tighter text-white">
-                                                    <CountUp end={30} duration={2} enableScrollSpy scrollSpyOnce />+ <span className="text-lg text-white/40">Countries</span>
+                                                <p className="text-4xl md:text-5xl font-bt-headline uppercase tracking-tighter text-slate-900">
+                                                    <CountUp end={30} duration={2} enableScrollSpy scrollSpyOnce />+ <span className="text-lg text-slate-400">Countries</span>
                                                 </p>
                                             </div>
                                             
-                                            <div className="w-px h-16 bg-[#1CE1DB]/45 hidden sm:block" />
-                                            <div className="h-px w-16 bg-[#1CE1DB]/45 sm:hidden" />
+                                            <div className="w-px h-16 bg-[#FF1A24]/45 hidden sm:block" />
+                                            <div className="h-px w-16 bg-[#FF1A24]/45 sm:hidden" />
                                             
                                             <div className="flex flex-col items-center md:items-start text-center md:text-left">
-                                                <div className="flex items-center gap-2 text-[#FF9900] mb-2 opacity-95">
+                                                <div className="flex items-center gap-2 text-[#0066FF] mb-2 opacity-95">
                                                     <Award className="w-4 h-4" />
                                                     <p className="text-[9px] font-bt-bold uppercase tracking-widest">Since</p>
                                                 </div>
-                                                <p className="text-4xl md:text-5xl font-bt-headline uppercase tracking-tighter text-white">1978</p>
+                                                <p className="text-4xl md:text-5xl font-bt-headline uppercase tracking-tighter text-slate-900">1978</p>
                                             </div>
                                         </div>
 
-                                        <div className="p-6 bg-white/5 backdrop-blur-md rounded-3xl border border-white/10 shadow-sm text-center md:text-left max-w-xs">
-                                            <p className="text-xs text-slate-400 font-mont-regular leading-relaxed uppercase tracking-tighter">
-                                                Empowering global infrastructure for over <span className="text-[#1CE1DB] font-bt-bold">45+ Years</span> with uncompromising quality.
+                                        <div className="p-6 bg-white/90 backdrop-blur-md rounded-3xl border border-red-100 shadow-sm text-center md:text-left max-w-xs">
+                                            <p className="text-xs text-slate-500 font-mont-regular leading-relaxed uppercase tracking-tighter">
+                                                Empowering global infrastructure for over <span className="text-[#FF1A24] font-bt-bold">45+ Years</span> with uncompromising quality.
                                             </p>
                                         </div>
                                     </div>
@@ -445,8 +445,8 @@ export function Industries() {
                 >
                     {/* Bespoke Mesh Accents */}
                     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                        <div className="absolute top-[-20%] right-[-10%] w-[60%] h-[80%] rounded-full bg-[#1CE1DB]/10 blur-[120px] mix-blend-screen animate-pulse" />
-                        <div className="absolute bottom-[-30%] left-[-10%] w-[70%] h-[90%] rounded-full bg-[#FF9900]/10 blur-[150px] mix-blend-screen" />
+                        <div className="absolute top-[-20%] right-[-10%] w-[60%] h-[80%] rounded-full bg-[#FF1A24]/10 blur-[120px] mix-blend-screen animate-pulse" />
+                        <div className="absolute bottom-[-30%] left-[-10%] w-[70%] h-[90%] rounded-full bg-[#0066FF]/10 blur-[150px] mix-blend-screen" />
                         
                         {/* Subtle Grain Texture Overlay */}
                         <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay pointer-events-none" 

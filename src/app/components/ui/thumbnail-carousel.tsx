@@ -78,7 +78,7 @@ function Thumbnails({ index, setIndex }: { index: number, setIndex: (i: number) 
               },
             }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
-            className='relative shrink-0 h-full overflow-hidden rounded-xl border border-slate-200'
+            className='relative shrink-0 h-full overflow-hidden rounded-[5px] border border-[#00B4D8]/20'
           >
             <img
               src={item.url}
@@ -117,7 +117,7 @@ export default function ThumbnailCarousel() {
     <div className='w-full max-w-5xl mx-auto p-4 lg:p-6'>
       <div className='flex flex-col gap-6'>
         {/* Main Carousel */}
-        <div className='relative overflow-hidden rounded-[2.5rem] bg-slate-50 border border-slate-100 shadow-2xl' ref={containerRef}>
+        <div className='relative overflow-hidden rounded-[5px] bg-[#E0F7FA]/30 border border-[#00B4D8]/20 shadow-sm' ref={containerRef}>
           <motion.div
             className='flex'
             drag='x'
@@ -167,7 +167,7 @@ export default function ThumbnailCarousel() {
               ${
                 index === 0
                   ? 'opacity-0 scale-50 cursor-not-allowed'
-                  : 'bg-white/90 text-[#0066FF] hover:scale-110 hover:bg-white'
+                  : 'bg-white/90 text-[#00B4D8] hover:scale-110 hover:bg-white'
               }`}
           >
             <ChevronLeft className='w-6 h-6' strokeWidth={3} />
@@ -181,7 +181,7 @@ export default function ThumbnailCarousel() {
               ${
                 index === items.length - 1
                   ? 'opacity-0 scale-50 cursor-not-allowed'
-                  : 'bg-white/90 text-[#0066FF] hover:scale-110 hover:bg-white'
+                  : 'bg-white/90 text-[#00B4D8] hover:scale-110 hover:bg-white'
               }`}
           >
             <ChevronRight className='w-6 h-6' strokeWidth={3} />

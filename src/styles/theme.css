@@ -2,15 +2,15 @@
 
 :root {
   --font-size: 16px;
-  --background: #000000;
-  --foreground: #f8fafc;
-  --card: #0A0A0A;
-  --card-foreground: #f8fafc;
-  --popover: #0A0A0A;
-  --popover-foreground: #f8fafc;
-  --primary: #00f0ff; /* Electric Neon Cyan */
-  --primary-foreground: #000000;
-  --secondary: #b026ff; /* Neon Violet */
+  --background: #ffffff;
+  --foreground: #1e293b;
+  --card: #ffffff;
+  --card-foreground: #1e293b;
+  --popover: #ffffff;
+  --popover-foreground: #1e293b;
+  --primary: #0066FF; /* Arul Blue */
+  --primary-foreground: #ffffff;
+  --secondary: #FF1A24; /* Arul Red */
   --secondary-foreground: #ffffff;
   --muted: #f1f5f9;
   --muted-foreground: #64748b;
@@ -25,27 +25,24 @@
   --font-weight-medium: 500;
   --font-weight-bold: 700;
   --font-weight-normal: 400;
-  --ring: #00f0ff;
+  --ring: #0066FF;
   --radius: 1rem;
   
-  /* Arul Brand Colors -> Modern Neons */
-  --arul-blue: #0055ff;  /* Electric Blue */
-  --arul-red: #00f0ff;   /* Neon Cyan */
-  --neon-violet: #b026ff;
-  --deep-black: #030617;
-  --charcoal: #0a0a0a;
+  /* Arul Brand Colors */
+  --arul-blue: #0066FF;
+  --arul-red: #FF1A24;
 }
 
 .dark {
-  --background: #000000;
+  --background: #0f172a;
   --foreground: #f8fafc;
-  --card: #0A0A0A;
+  --card: #1e293b;
   --card-foreground: #f8fafc;
-  --primary: #00f0ff;
-  --primary-foreground: #000000;
-  --secondary: #b026ff;
+  --primary: #38bdf8;
+  --primary-foreground: #0f172a;
+  --secondary: #f43f5e;
   --secondary-foreground: #ffffff;
-  --border: #1e293b;
+  --border: #334155;
 }
 
 @theme inline {
@@ -72,9 +69,6 @@
   --color-ring: var(--ring);
   --color-arul-blue: var(--arul-blue);
   --color-arul-red: var(--arul-red);
-  --color-neon-violet: var(--neon-violet);
-  --color-deep-black: var(--deep-black);
-  --color-charcoal: var(--charcoal);
 
   --font-bt-bold: "BTCurve-Bold", "Montserrat", sans-serif;
   --font-bt-headline: "BTCurve-Headline", "Montserrat", sans-serif;
@@ -93,16 +87,15 @@
     font-family: var(--font-bt-regular);
     font-size: 1.1rem; /* Content writings size */
     line-height: 1.6;
-    background-color: var(--background); /* Force deep black */
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-bt-headline tracking-tight;
-    color: var(--foreground); 
+    @apply font-bt-headline uppercase tracking-tight;
+    color: var(--arul-blue); /* Default heading color */
   }
 
   h1 {
-    @apply text-5xl md:text-7xl mb-8 leading-[1.1] font-bold tracking-tighter; 
+    @apply text-5xl md:text-7xl mb-8 leading-[1.1]; /* Heading size */
   }
 
   h2 {
@@ -157,7 +150,6 @@
     50% {
       opacity: 0.8;
       transform: scale(1.05);
-      box-shadow: 0 0 25px 2px var(--arul-blue);
     }
   }
 
@@ -170,6 +162,6 @@
   }
 
   .animate-pulse-glow {
-    animation: pulse-glow 2.5s ease-in-out infinite;
+    animation: pulse-glow 2s ease-in-out infinite;
   }
 }
